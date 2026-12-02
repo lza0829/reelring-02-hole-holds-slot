@@ -25,7 +25,7 @@ export default function RingFace() {
             <option key={c.id} value={c.id}>{c.name}</option>
           ))}
         </select>
-        {face && <span>卡满策略 {face.rules.full_policy} · 每段 {face.rules.frames_per_seg} 帧</span>}
+        {face && <span>卡满策略 {face.rules.full_policy} · 每段 {face.rules.frames_per_seg} 帧 · 空洞{face.hole_policy} · 已用 {face.used}/{face.slot_count}</span>}
       </div>
       {err && <p className="err">{err}</p>}
       {face && (
@@ -49,7 +49,7 @@ export default function RingFace() {
           </div>
           <table>
             <thead>
-              <tr><th>槽</th><th>片段</th><th>帧</th><th>文件</th><th>索引</th></tr>
+              <tr><th>槽</th><th>片段</th><th>帧</th><th>文件</th><th>索引</th><th>名额</th></tr>
             </thead>
             <tbody>
               {slots.map((s) => (
@@ -59,6 +59,7 @@ export default function RingFace() {
                   <td>{s.frames}</td>
                   <td><span className={`tag tag-${s.state}`}>{s.state}</span></td>
                   <td>{s.index_state ? <span className={`tag tag-${s.index_state}`}>{s.index_state}</span> : "—"}</td>
+                  <td>{s.allocated ? "占" : "空"}</td>
                 </tr>
               ))}
             </tbody>

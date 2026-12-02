@@ -13,7 +13,7 @@ export default function IndexLines() {
       {err && <p className="err">{err}</p>}
       <table>
         <thead>
-          <tr><th>机位</th><th>片段序号</th><th>槽</th><th>文件状态</th><th>索引</th><th>时间</th></tr>
+          <tr><th>机位</th><th>片段序号</th><th>槽</th><th>文件状态</th><th>索引</th><th>占槽</th><th>时间</th></tr>
         </thead>
         <tbody>
           {rows.map((r) => (
@@ -23,6 +23,7 @@ export default function IndexLines() {
               <td className="mono">{r.slot_no}</td>
               <td><span className={`tag tag-${r.seg_state}`}>{r.seg_state}</span></td>
               <td><span className={`tag tag-${r.state}`}>{r.state}</span></td>
+              <td>{r.is_slot_holder ? "是" : r.slot_occupied ? `槽被片段 ${r.slot_holder}` : "否"}</td>
               <td className="mono">{r.at}</td>
             </tr>
           ))}

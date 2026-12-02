@@ -10,7 +10,7 @@ def seed_if_empty() -> None:
         if n:
             conn.commit()
             return
-        conn.execute("INSERT INTO ring_rules(id, frames_per_seg, full_policy) VALUES (1, 4, '覆盖最旧')")
+        conn.execute("INSERT INTO ring_rules(id, frames_per_seg, full_policy, hole_policy) VALUES (1, 4, '覆盖最旧', '仍占着')")
         conn.execute("INSERT INTO cameras(name, mount, rec_state) VALUES ('前挡','前风挡','停录')")
         conn.execute("INSERT INTO cameras(name, mount, rec_state) VALUES ('后挡','后风挡','停录')")
         conn.execute("INSERT INTO media_cards(camera_id, label, slot_count) VALUES (1, '前卡', 6)")

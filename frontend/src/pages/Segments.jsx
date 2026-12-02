@@ -13,7 +13,7 @@ export default function Segments() {
       {err && <p className="err">{err}</p>}
       <table>
         <thead>
-          <tr><th>机位</th><th>序号</th><th>槽</th><th>帧</th><th>文件</th><th>索引</th><th>开写</th><th>封口</th></tr>
+          <tr><th>机位</th><th>序号</th><th>槽</th><th>帧</th><th>文件</th><th>索引</th><th>占槽</th><th>开写</th><th>封口</th></tr>
         </thead>
         <tbody>
           {rows.map((s) => (
@@ -24,6 +24,7 @@ export default function Segments() {
               <td>{s.frames}</td>
               <td><span className={`tag tag-${s.state}`}>{s.state}</span></td>
               <td><span className={`tag tag-${s.index_state}`}>{s.index_state}</span></td>
+              <td>{s.is_slot_holder ? "是" : s.slot_occupied ? `槽被片段 ${s.slot_holder}` : "否"}</td>
               <td className="mono">{s.opened_at}</td>
               <td className="mono">{s.sealed_at || "—"}</td>
             </tr>

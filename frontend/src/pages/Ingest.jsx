@@ -41,6 +41,8 @@ export default function Ingest() {
           片段 {last.seq} 槽 {last.slot_no} · 已写 {last.frames} 帧 ·
           <span className={`tag tag-${last.state}`}>{last.state}</span>
           <span className={`tag tag-${last.index_state}`}>{last.index_state}</span>
+          <span>{last.slot_occupied ? `槽被片段 ${last.slot_holder} 占着` : "槽空"}</span>
+          <span className="muted"> · 空洞{last.hole_policy}</span>
         </p>
       )}
     </section>

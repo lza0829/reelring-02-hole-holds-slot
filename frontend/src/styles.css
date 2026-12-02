@@ -133,6 +133,7 @@ th, td {
 th { color: var(--muted); font-weight: 700; }
 .mono { font-family: var(--mono); font-size: 0.82rem; }
 .err { color: var(--magenta-deep); font-weight: 700; }
+.muted { color: var(--muted); }
 .dial-wrap {
   display: grid;
   grid-template-columns: 280px 1fr;

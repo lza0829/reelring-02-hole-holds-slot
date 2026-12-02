@@ -72,3 +72,8 @@ def init_schema(conn: sqlite3.Connection) -> None:
         );
         """
     )
+    # 老库补列：空洞对新帧怎么算，只认一种听法，整张卡共用。默认“仍占着”，
+    # 这正是现在找槽的做法（空洞不当空位），先对上再改。
+    have = {r["name"] for r in conn.execute("PRAGMA table_info(ring_rules)")}
+    if "hole_policy" not in have:
+        conn.execute("ALTER TABLE ring_rules ADD COLUMN hole_policy TEXT NOT NULL DEFAULT '仍占着'")
